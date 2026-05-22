@@ -1,4 +1,5 @@
 from pydantic import BaseModel, ConfigDict
+from datetime import datetime
 import uuid
 
 class EnrollmentBase(BaseModel):
@@ -11,10 +12,10 @@ class EnrollmentCreate(EnrollmentBase):
 
 class EnrollmentRead(EnrollmentBase):
     id: uuid.UUID
-    created_at: str
-    updated_at: str
-    # user_name: str
-    # course_title: str
+    created_at: datetime.datetime
+    updated_at: datetime.datetime
+    user_name: str
+    course_title: str
 
     model_config = ConfigDict(from_attributes=True)
         
