@@ -12,10 +12,8 @@ class EnrollmentCreate(EnrollmentBase):
 
 class EnrollmentRead(EnrollmentBase):
     id: uuid.UUID
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
-    user_name: str
-    course_title: str
+    created_at: datetime
+    updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
         
