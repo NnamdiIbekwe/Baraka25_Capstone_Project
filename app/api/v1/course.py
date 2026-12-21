@@ -38,7 +38,6 @@ def list_courses(
     db: Session = Depends(get_db), 
     current_user: User = Depends(get_current_active_user)
 ):
-    # return CourseService.list_courses(db)
     return db.query(Course).filter(Course.is_active == True).all()
 
 @router.get("/{code}", response_model=CourseRead)
