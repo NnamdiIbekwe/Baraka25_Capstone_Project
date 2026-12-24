@@ -12,15 +12,13 @@ router = APIRouter()
 
 @router.post("/{course_id}")
 def enroll(
-    course_id: uuid.UUID,
-    # course_code: str,
-    # course_title: str,
+    course_enroll: EnrollmentCreate,
     db: Session = Depends(get_db),
     current_user = Depends(RoleChecker([UserRole.STUDENT]))
 ):
 
-    course = db.query(Course).filter(Course.id == course_id, Course.is_active == True).first()
-    # course =db.query(Course).filter(Course.title == course_title, Course.code == course_code, Course.is_active == True).first()
+    # course = db.query(Course).filter(Course.id == course_id, Course.is_active == True).first()
+    course =db.query(Course).filter(Course.title == course_enroll.course_title, Course.code == course_enroll.course_code, Course.is_active == True).first()
     if not course:
         raise HTTPException(status_code=404, detail="Course not found or not active")
 

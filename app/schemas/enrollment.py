@@ -7,8 +7,9 @@ class EnrollmentBase(BaseModel):
     course_id: uuid.UUID 
       
 
-class EnrollmentCreate(EnrollmentBase):
-    pass    
+class EnrollmentCreate(BaseModel):
+    course_code: str
+    course_title: str
 
 class EnrollmentRead(EnrollmentBase):
     id: uuid.UUID
